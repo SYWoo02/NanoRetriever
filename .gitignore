@@ -10,5 +10,3 @@ __pycache__/
 **/blast/db/
 **/data/RAW/
 **/data/Raw/
-retrieval_models/experiment/t-sne/tsne_comparison.png
-retrieval_models/experiment/t-sne/tsne_comparison_poster.svg
