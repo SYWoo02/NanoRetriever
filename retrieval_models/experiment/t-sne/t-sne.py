@@ -403,12 +403,5 @@ plt.savefig(
     bbox_inches="tight"
 )
 
-plt.savefig(
-    "./experiment/t-sne/tsne_comparison_poster.svg",
-    format="svg",
-    bbox_inches="tight"
-)
-
 print("💾 저장 완료: ./experiment/t-sne/tsne_comparison_poster.png")
 print("💾 저장 완료: ./experiment/t-sne/tsne_comparison_poster.pdf")
-print("💾 저장 완료: ./experiment/t-sne/tsne_comparison_poster.svg")
