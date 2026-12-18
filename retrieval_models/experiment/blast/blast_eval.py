@@ -23,7 +23,7 @@ ref_poskeys = set(df_ref["pos_key"])
 
 # ── BLAST 결과 로딩
 blast_df = pd.read_csv(
-    "./experiment_1/blast/results/results.txt",
+    "./experiment/blast/results/results.txt",
     sep="\t",
     header=None,
     names=["query_id", "subject_id", "bitscore"]

@@ -2,9 +2,9 @@
 
 ## Included datasets
 
-`nano-retriever2/data/using_data/` contains `train.csv`, `val.csv`, `test.csv`, and `test_common.csv` (about 15 MB total). These are the direct inputs to the training and most evaluation scripts.
+`retrieval_models/data/using_data/` contains `train.csv`, `val.csv`, `test.csv`, and `test_common.csv` (about 15 MB total). These are the direct inputs to the training and most evaluation scripts.
 
-`nano-retriever2/data/preprocessing_data/` contains `agab_extracted.csv`, `agab_contrastive.csv`, `agab_filtered.csv`, `agab_parsed.csv`, and `agab_parsed_fail.csv` (about 189 MB total). No individual file exceeds 100 MB.
+`retrieval_models/data/preprocessing_data/` contains `agab_extracted.csv`, `agab_contrastive.csv`, `agab_filtered.csv`, `agab_parsed.csv`, and `agab_parsed_fail.csv` (about 189 MB total). No individual file exceeds 100 MB.
 
 ## INDI2 data retained locally for external distribution
 
