@@ -40,8 +40,6 @@ NanoRetriever는 BLAST보다 Recall@1이 **40.2%p** 높았습니다. Recall@1 �
 | --- | --- |
 | [`train_nano_retriever.py`](retrieval_models/train_test/train/train_nano_retriever.py) | **논문 메인 모델**: V 유전자·J 유전자·CDR3 길이의 `pos_key`로 양성 쌍을 정하는 nanoBERT + SupCon 학습 |
 | [`evaluate_nano_retriever.py`](retrieval_models/train_test/test/evaluate_nano_retriever.py) | 메인 모델이 저장하는 `best_model_poskey.pt`를 불러와 별도로 평가하는 스크립트 |
-| [`train_antigen_supcon.py`](retrieval_models/train_test/train/train_antigen_supcon.py) | 항원 ID를 양성 기준으로 사용하는 이전 학습 변형 |
-| [`train_hard_aware.py`](retrieval_models/train_test/train/train_hard_aware.py) | hard-aware SupCon 및 triplet 보조 손실을 사용하는 별도 실험 변형 |
 
 `best_model_poskey.pt`는 학습 후 생성되는 체크포인트이며 이 저장소에는 포함하지 않습니다. 따라서 `evaluate_nano_retriever.py`를 실행하려면 먼저 메인 모델을 학습하거나 체크포인트를 별도로 준비해야 합니다.
 
@@ -68,7 +66,7 @@ NanoRetriever/
     │   └── using_data/             # 실제 학습·평가 CSV
     ├── train_test/
     │   ├── split.py                # 항원 단위 데이터 분할
-    │   ├── train/                  # 메인 모델 및 두 학습 변형
+    │   ├── train/                  # 논문 메인 모델 학습
     │   └── test/                   # 메인 모델 체크포인트 평가
     └── experiment/
         ├── nanoBERT_only.py
@@ -108,7 +106,7 @@ python experiment/esm-2_only.py
 python experiment/ablang-2_only.py
 ```
 
-위 명령은 주요 진입점 예시입니다. 논문 메인 모델은 `train_nano_retriever.py`로 학습합니다. `train_antigen_supcon.py`와 `train_hard_aware.py`는 별도 학습 변형이며, 비교 실험의 대조학습 평가 스크립트는 각각 해당 모델의 체크포인트가 필요합니다. 이 저장소에는 **학습된 가중치를 포함하지 않습니다**.
+위 명령은 주요 진입점 예시입니다. 논문 메인 모델은 `train_nano_retriever.py`로 학습합니다. ESM-2·AbLang2 대조학습 비교 실험의 평가 스크립트는 각각 해당 모델의 체크포인트가 필요합니다. 이 저장소에는 **학습된 가중치를 포함하지 않습니다**.
 
 코드에서 사용하는 주요 Python 패키지는 PyTorch, Transformers, NumPy, pandas, FAISS, scikit-learn, AbLang2, AbNumber, tqdm입니다. 정확한 패키지 버전과 실행 환경은 아직 고정하지 않았으며, 사전학습 인코더 다운로드와 학습에는 별도의 저장 공간 및 연산 자원이 필요합니다.
 
@@ -118,7 +116,7 @@ python experiment/ablang-2_only.py
 - 모델 체크포인트, 임베딩 캐시, 가상환경, 대용량 INDI2 데이터는 제외했습니다.
 - 위 성능 수치는 첨부된 최종 논문 표 1의 값입니다. 저장소의 스크립트를 이 환경에서 재실행해 얻은 값은 아닙니다.
 - `pos_key`가 동일하다는 사실은 실제 결합 표적이나 기능이 동일함을 직접 증명하지 않습니다. 논문은 CDR3 서열 동일성과 결합 친화도 정보를 향후 양성 기준에 반영할 계획을 제시합니다.
-- 데이터 출처와 재배포 권한, 정확한 의존성 버전, 각 모델 변형의 최종 설정은 공개 전에 추가 확인이 필요합니다.
+- 데이터 출처와 재배포 권한, 정확한 의존성 버전, 비교 실험 모델의 최종 설정은 공개 전에 추가 확인이 필요합니다.
 
 ## 인용
 
