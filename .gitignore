@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.parquet
+*.log
+**/blast/db/
+**/data/RAW/
+**/data/Raw/
