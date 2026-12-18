@@ -1,7 +1,5 @@
-# 클로드가 짜준 코드
-
 """
-train_poskey.py
+train_nano_retriever.py
 나노바디 pos_key (v_gene + j_gene + cdr3_len) 기반 SupCon 대조학습
 """
 

@@ -1,5 +1,5 @@
 """
-train.py
+train_antigen_supcon.py
 나노바디 항원 레이블 기반 SupCon 대조학습
 """
 

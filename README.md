@@ -32,6 +32,25 @@
 
 NanoRetriever는 BLAST보다 Recall@1이 **40.2%p** 높았습니다. Recall@1 최고값은 ESM-2 + CL이며, NanoRetriever는 Recall@5, Recall@10, MRR에서 가장 높았습니다. 대조학습 적용 전후를 비교하면 세 기반 인코더 모두에서 성능이 높아졌습니다.
 
+## 메인 모델 코드
+
+**논문에서 제안한 nanoBERT + `pos_key` 기반 지도 대조학습 모델의 학습 진입점은 [`retrieval_models/train_test/train/train_nano_retriever.py`](retrieval_models/train_test/train/train_nano_retriever.py)입니다.** 이 파일에 nanoBERT 인코더를 사용하는 `NanoRetriever` 클래스, `pos_key`별 균형 배치 샘플러, `SupConLoss`, 학습·검증·최종 시험 평가가 들어 있습니다. 기본 설정은 논문의 32개 `pos_key` × 각 2개 서열, 온도 0.1, 30 epoch와 일치합니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| [`train_nano_retriever.py`](retrieval_models/train_test/train/train_nano_retriever.py) | **논문 메인 모델**: V 유전자·J 유전자·CDR3 길이의 `pos_key`로 양성 쌍을 정하는 nanoBERT + SupCon 학습 |
+| [`evaluate_nano_retriever.py`](retrieval_models/train_test/test/evaluate_nano_retriever.py) | 메인 모델이 저장하는 `best_model_poskey.pt`를 불러와 별도로 평가하는 스크립트 |
+| [`train_antigen_supcon.py`](retrieval_models/train_test/train/train_antigen_supcon.py) | 항원 ID를 양성 기준으로 사용하는 이전 학습 변형 |
+| [`train_hard_aware.py`](retrieval_models/train_test/train/train_hard_aware.py) | hard-aware SupCon 및 triplet 보조 손실을 사용하는 별도 실험 변형 |
+
+`best_model_poskey.pt`는 학습 후 생성되는 체크포인트이며 이 저장소에는 포함하지 않습니다. 따라서 `evaluate_nano_retriever.py`를 실행하려면 먼저 메인 모델을 학습하거나 체크포인트를 별도로 준비해야 합니다.
+
+### 평가 파일 구분
+
+`train_nano_retriever.py`는 학습이 끝나면 선택된 체크포인트로 최종 시험 평가까지 수행합니다. `test/evaluate_nano_retriever.py`는 저장된 체크포인트를 다시 불러와 **독립적으로** 평가할 때 사용합니다. 두 경로 모두 `retrieval_models/data/using_data/`의 `test.csv`를 질의로, `train.csv`와 `val.csv`를 참조 집합으로 사용하고 `pos_key` 기준 Recall@k·MRR을 계산합니다.
+
+원본 작업 폴더의 `nano-retriever/test/test_pairbank_nano_retrieval_idx.py`와 `test_pairbank_nano_retrieval_idx2.py`는 **별도 INDI2 VHH pair-bank 실험**에 속합니다. 두 파일은 `best_nanoBERT_pairbank_idx.pt`와 대용량 `data/INDI2_VHH/` 파일을 사용하며, `pos_key` 외에 `family_key`, strict/soft 기준도 평가합니다. 첫 파일은 test 질의에 validation만 참조하고, 둘째 파일은 train+validation을 참조하며 기본 설정에서 5만 건 부분집합을 사용합니다. 이들은 논문 표 1의 NanoRetriever 평가 파일이 아니므로 이 공개본에는 포함하지 않았습니다.
+
 ## 저장소 구성
 
 ```text
@@ -49,8 +68,8 @@ NanoRetriever/
     │   └── using_data/             # 실제 학습·평가 CSV
     ├── train_test/
     │   ├── split.py                # 항원 단위 데이터 분할
-    │   ├── train/                  # nanoBERT 기반 학습 변형
-    │   └── test/                   # 검색 성능 평가
+    │   ├── train/                  # 메인 모델 및 두 학습 변형
+    │   └── test/                   # 메인 모델 체크포인트 평가
     └── experiment/
         ├── nanoBERT_only.py
         ├── esm-2_only.py
@@ -82,14 +101,14 @@ NanoRetriever/
 
 ```bash
 cd retrieval_models
-python train_test/train/train3.py
-python train_test/test/test.py
+python train_test/train/train_nano_retriever.py
+python train_test/test/evaluate_nano_retriever.py
 python experiment/nanoBERT_only.py
 python experiment/esm-2_only.py
 python experiment/ablang-2_only.py
 ```
 
-위 명령은 주요 진입점 예시입니다. `train.py`, `train2.py`, `train3.py`는 서로 다른 학습 실험 버전이므로 사용 목적과 설정을 확인한 뒤 선택해야 합니다. 비교 실험의 대조학습 평가 스크립트는 해당 모델의 체크포인트가 필요합니다. 이 저장소에는 **학습된 가중치를 포함하지 않습니다**.
+위 명령은 주요 진입점 예시입니다. 논문 메인 모델은 `train_nano_retriever.py`로 학습합니다. `train_antigen_supcon.py`와 `train_hard_aware.py`는 별도 학습 변형이며, 비교 실험의 대조학습 평가 스크립트는 각각 해당 모델의 체크포인트가 필요합니다. 이 저장소에는 **학습된 가중치를 포함하지 않습니다**.
 
 코드에서 사용하는 주요 Python 패키지는 PyTorch, Transformers, NumPy, pandas, FAISS, scikit-learn, AbLang2, AbNumber, tqdm입니다. 정확한 패키지 버전과 실행 환경은 아직 고정하지 않았으며, 사전학습 인코더 다운로드와 학습에는 별도의 저장 공간 및 연산 자원이 필요합니다.
 

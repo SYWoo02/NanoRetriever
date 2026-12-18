@@ -1,6 +1,5 @@
-# GPT가 짜준 코드
 """
-train2.py
+train_hard_aware.py
 nano-Retriever용 hard-aware contrastive training
 - test leakage 제거
 - validation / final test 분리
