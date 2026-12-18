@@ -1,0 +1,12 @@
+# Code-level dependencies. Original experiment versions are unavailable.
+# This is intentionally unpinned and is not a tested lockfile.
+torch
+transformers
+numpy
+pandas
+faiss-cpu
+scikit-learn
+ablang2
+abnumber
+tqdm
+matplotlib

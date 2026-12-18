@@ -54,6 +54,7 @@ NanoRetriever는 BLAST보다 Recall@1이 **40.2%p** 높았습니다. Recall@1 �
 ```text
 NanoRetriever/
 ├── README.md
+├── requirements.txt               # 코드에서 확인한 Python 의존성
 ├── DATA_MANIFEST.md                 # 포함·제외 데이터와 대용량 파일 목록
 ├── data_curation/                  # 별도 INDI2 VHH 데이터 큐레이션
 │   ├── abnumber/                   # 서열 영역 및 germline 파싱
@@ -91,13 +92,14 @@ NanoRetriever/
 
 `retrieval_models/data/preprocessing_data/`에는 논문에 사용한 INDI2 `agab` 데이터의 추출, 필터링, 파싱 과정 CSV가 있습니다. `train_test/split.py`는 항원 ID를 기준으로 학습·검증·시험 데이터를 나누며, 저장된 CSV에는 `pos_key`가 들어 있습니다.
 
-`data_curation/`의 별도 INDI2 VHH 큐레이션 결과와 분할 CSV는 파일당 수백 MB에서 수 GB이므로 현재 Git 저장소에는 넣지 않았습니다. 해당 파일의 원래 경로와 크기는 [DATA_MANIFEST.md](DATA_MANIFEST.md)에 정리했습니다. 이 폴더의 데이터는 위 논문 표 1의 737개 질의 실험 데이터와 구분됩니다.
+`data_curation/`의 별도 INDI2 VHH 큐레이션 결과와 분할 CSV는 파일당 수백 MB에서 수 GB이므로 현재 Git 저장소에는 넣지 않았습니다. 데이터 출처, 원래 상대 경로, 크기, 획득 방법과 이용 조건은 [DATA_MANIFEST.md](DATA_MANIFEST.md)에 정리했습니다. 이 폴더의 데이터는 위 논문 표 1의 737개 질의 실험 데이터와 구분됩니다.
 
 ## 실행 방법
 
 스크립트의 데이터 경로는 대부분 **`retrieval_models/`을 현재 작업 디렉터리로 가정**합니다.
 
 ```bash
+python -m pip install -r requirements.txt
 cd retrieval_models
 python train_test/train/train_nano_retriever.py
 python train_test/test/evaluate_nano_retriever.py
@@ -108,7 +110,7 @@ python experiment/ablang-2_only.py
 
 위 명령은 주요 진입점 예시입니다. 논문 메인 모델은 `train_nano_retriever.py`로 학습합니다. ESM-2·AbLang2 대조학습 비교 실험의 평가 스크립트는 각각 해당 모델의 체크포인트가 필요합니다. 이 저장소에는 **학습된 가중치를 포함하지 않습니다**.
 
-코드에서 사용하는 주요 Python 패키지는 PyTorch, Transformers, NumPy, pandas, FAISS, scikit-learn, AbLang2, AbNumber, tqdm입니다. 정확한 패키지 버전과 실행 환경은 아직 고정하지 않았으며, 사전학습 인코더 다운로드와 학습에는 별도의 저장 공간 및 연산 자원이 필요합니다.
+`requirements.txt`는 코드의 import를 기준으로 작성한 의존성 목록입니다. 당시 학습 환경을 확인할 수 없어 버전은 고정하지 않았으며, 설치·전체 학습 실행까지 검증한 환경 파일은 아닙니다. GPU에서 학습하려면 사용 중인 CUDA 환경에 맞는 PyTorch 설치가 필요합니다. 사전학습 인코더 다운로드와 학습에는 별도의 저장 공간 및 연산 자원이 필요합니다.
 
 ## 재현 및 공개 범위
 
@@ -116,7 +118,7 @@ python experiment/ablang-2_only.py
 - 모델 체크포인트, 임베딩 캐시, 가상환경, 대용량 INDI2 데이터는 제외했습니다.
 - 위 성능 수치는 첨부된 최종 논문 표 1의 값입니다. 저장소의 스크립트를 이 환경에서 재실행해 얻은 값은 아닙니다.
 - `pos_key`가 동일하다는 사실은 실제 결합 표적이나 기능이 동일함을 직접 증명하지 않습니다. 논문은 CDR3 서열 동일성과 결합 친화도 정보를 향후 양성 기준에 반영할 계획을 제시합니다.
-- 데이터 출처와 재배포 권한, 정확한 의존성 버전, 비교 실험 모델의 최종 설정은 공개 전에 추가 확인이 필요합니다.
+- 데이터 출처와 이용 조건은 [데이터 목록](DATA_MANIFEST.md)에 정리했습니다. 파생 데이터의 재배포 권한, 정확한 의존성 버전, 비교 실험 모델의 최종 설정은 추가 확인이 필요합니다.
 
 ## 인용
 
